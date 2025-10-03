@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use Livewire\Component;
 use App\Models\Antrian;
+use Carbon\Carbon;
 
 /**
  * Komponen Livewire untuk menampilkan monitor antrian secara real-time.
@@ -30,7 +31,7 @@ class MonitorAntrian extends Component
         // 1. Antrian Terakhir Dipanggil (Status 'dipanggil' dan ID terbesar hari ini)
         $this->antrianTerakhirDipanggil = Antrian::whereDate('tanggal', today())
             ->where('status', 'dipanggil')
-            ->orderBy('id', 'desc')
+            ->orderBy('updated_at', 'desc')
             ->first();
 
         // 2. Data antrian per Loket/Layanan

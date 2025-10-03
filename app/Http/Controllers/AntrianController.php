@@ -89,9 +89,9 @@ class AntrianController extends Controller
     public function panggilUlangAntrian($id)
     {
         $antrian = Antrian::findOrFail($id);
-        $antrian->update([
-            'status' => 'dipanggil'
-        ]);
+        $antrian->status = 'dipanggil';
+        $antrian->save(); // Simpan status
+        $antrian->touch();
 
         return redirect()->route('antrian.dashboard')->with('success', 'Antrian ' . $antrian->no_antrian . ' berhasil **dipanggil ulang**.');
     }
